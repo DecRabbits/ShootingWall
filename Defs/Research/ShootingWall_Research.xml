@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 射击墙专属研究页签。1.7 官方注释明确支持：定义 ResearchTabDef，项目 <tab> 字段指向它。
+       分工原则（设定向）：
+       - 供应链科技（透镜产制/弹药铸造/操典印发）：研究完成即全体塔受益——工坊里成批造的东西。
+       - 塔身工程（加固/瞭望镜/炮组操练）：研究只解锁"能不能买"，每座塔购买下单、石匠登塔施工，
+         有进度地实装——建筑自己的事，禁止虚空攀升。
+       描述写设定不写数值；前置锚定原版科技（枪械制造/机械加工/切割石块/迫击炮等）。 -->
+  <ResearchTabDef>
+    <defName>ShootingWall</defName>
+    <label>射击墙</label>
+    <generalTitle>射击墙研究</generalTitle>
+    <generalDescription>边墙双塔的武备、镜片与石作工程。</generalDescription>
+  </ResearchTabDef>
+
+  <!-- 第一列：双塔根基 -->
+  <ResearchProjectDef>
+    <defName>ShootingWall_SentryTower</defName>
+    <label>哨戒塔</label>
+    <description>「可用来防御前线的塔。」哨站生命值很高、视野很广、攻击力很强，对防卫殖民地、交易站和原住民部落附近都很有用。整根松木垒起的瞭望高塔内藏一门单发膛式光束炮，守望者亦可载人入塔以自家火铳代射。</description>
+    <baseCost>1400</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>ShootingWall</tab>
+    <prerequisites>
+      <li>Gunsmithing</li>
+    </prerequisites>
+    <researchViewX>1.00</researchViewX>
+    <researchViewY>1.00</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>ShootingWall_BombardTower</defName>
+    <label>火炮塔</label>
+    <description>旧世界军械册记载：哨站升级到强化哨站后，防卫方式会从火铳射击变成更强大的炮击。花岗岩基座上架一门短重炮，弹丸出膛后落地滚动，专司砸开拒马、工事与城墙。</description>
+    <baseCost>2400</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>ShootingWall</tab>
+    <prerequisites>
+      <li>Gunsmithing</li>
+      <li>Machining</li>
+    </prerequisites>
+    <researchViewX>1.00</researchViewX>
+    <researchViewY>3.00</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- 第二列：供应链（研究完成全体塔受益） -->
+  <ResearchProjectDef>
+    <defName>ShootingWall_BeamOptics</defName>
+    <label>光学聚焦</label>
+    <description>军械匠以金刚砂与松脂磨出聚光透镜组，把塔炮散乱的光束收敛成一线。透镜在工坊里成批打磨，各哨戒塔都能换装新镜。</description>
+    <baseCost>1200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>ShootingWall</tab>
+    <prerequisites>
+      <li>ShootingWall_SentryTower</li>
+      <li>PrecisionRifling</li>
+    </prerequisites>
+    <researchViewX>2.00</researchViewX>
+    <researchViewY>1.00</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>ShootingWall_SiegeShell</defName>
+    <label>破城弹</label>
+    <description>铁芯包铅的加重弹体，专为砸墙而生。弹体在兵工厂按同一套范具铸造，各塔弹药库通存通用。</description>
+    <baseCost>1400</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>ShootingWall</tab>
+    <prerequisites>
+      <li>ShootingWall_BombardTower</li>
+    </prerequisites>
+    <researchViewX>2.00</researchViewX>
+    <researchViewY>3.00</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- 第三列：塔身工程的解锁（研究只解锁资格，购买后逐塔施工实装） -->
+  <ResearchProjectDef>
+    <defName>ShootingWall_Lookout</defName>
+    <label>瞭望镜</label>
+    <description>军械库的射手四分仪：炮手以四分仪测算距离与高低角，射击不再凭肉眼估计。四分仪与镜片昂贵而娇贵，须登高逐塔安装——图纸是公共的，装到塔上还得工人亲手拧螺丝。</description>
+    <baseCost>900</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>ShootingWall</tab>
+    <prerequisites>
+      <li>ShootingWall_SentryTower</li>
+    </prerequisites>
+    <researchViewX>3.00</researchViewX>
+    <researchViewY>1.60</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>ShootingWall_RapidReload</defName>
+    <label>复装操典</label>
+    <description>驻塔炮手的复装操典：口令、滑轨、吊弹架，一册油印小书。操典印制几乎不要钱，难的是把每座塔的炮组都操练熟——须逐塔进行。</description>
+    <baseCost>1200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>ShootingWall</tab>
+    <prerequisites>
+      <li>ShootingWall_SentryTower</li>
+    </prerequisites>
+    <researchViewX>3.00</researchViewX>
+    <researchViewY>2.40</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>ShootingWall_Fortify</defName>
+    <label>加固工事</label>
+    <description>石匠上塔：条石衬墙、铁箍束身。图纸与石料清单是公共的，工程却是一座塔一座塔敲出来的——研究只解决图纸问题。</description>
+    <baseCost>1600</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>ShootingWall</tab>
+    <prerequisites>
+      <li>ShootingWall_SentryTower</li>
+      <li>Stonecutting</li>
+    </prerequisites>
+    <researchViewX>3.00</researchViewX>
+    <researchViewY>0.80</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- 第四列：弹道进阶 -->
+  <ResearchProjectDef>
+    <defName>ShootingWall_HeatedShot</defName>
+    <label>灼热弹</label>
+    <description>旧世界军械库的加热弹：灼热的弹丸对坚固的军舰与要塞格外致命。发射前将弹体烧红再入膛，灼烧工序依赖吊弹架与浸油皮手套，操典不熟的炮组容易烧伤自己。</description>
+    <baseCost>1600</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>ShootingWall</tab>
+    <prerequisites>
+      <li>ShootingWall_SiegeShell</li>
+      <li>ShootingWall_RapidReload</li>
+      <li>HeavyTurrets</li>
+    </prerequisites>
+    <researchViewX>4.00</researchViewX>
+    <researchViewY>3.00</researchViewY>
+  </ResearchProjectDef>
+
+</Defs>

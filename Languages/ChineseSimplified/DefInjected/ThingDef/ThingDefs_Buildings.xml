@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <ShootingWall.label>射击墙</ShootingWall.label>
+  <ShootingWall.description>开有射击孔的墙。殖民者可以直接透过射击孔观察与射击（注意：敌人同样可以）。
+
+仍能支撑屋顶、划分室内房间；但保温略差于普通墙，且无法阻挡毒气。不能在墙上挂壁灯等附属物。</ShootingWall.description>
+
+  <Turret_SentryTower.label>枪塔</Turret_SentryTower.label>
+  <Turret_SentryTower.description>架设了自动哨戒火炮的高耸木塔。开火时从塔顶射出一条贯穿性的灰色雾状光束，直击目标。
+每开一炮消耗一发钢铁弹药（弹夹上限 100，搬运工会在弹量过半时自动补给）。
+无需电力，损坏后可修复。注意：智能火控无法分辨敌我，小心误伤。</Turret_SentryTower.description>
+  <Gun_SentryTower.label>枪塔火炮</Gun_SentryTower.label>
+  <Gun_SentryTower.description>装在哨塔顶部的自动哨戒炮，发射瞬时雾状光束。</Gun_SentryTower.description>
+
+  <Turret_BombardTower.label>火炮塔</Turret_BombardTower.label>
+  <Turret_BombardTower.description>石砌重塔，顶部架设两门加农炮。每 6 秒发射一发慢速实心炮弹：飞行可以被走位躲开，但一旦命中即重创——滚动弹还会沿惯性碾过后方目标。每开一炮消耗 5 发钢铁弹药（弹夹上限 120，搬运工会在弹量过半时自动补给）。
+对建筑同样凶猛。无需电力，损坏后可修复。注意：智能火控无法分辨敌我，小心误伤。</Turret_BombardTower.description>
+  <Gun_BombardTower.label>火炮塔炮座</Gun_BombardTower.label>
+  <Gun_BombardTower.description>装在火炮塔顶部的双联加农炮座，发射慢速实心炮弹。</Gun_BombardTower.description>
+  <Bullet_BombardCannonball.label>实心炮弹</Bullet_BombardCannonball.label>
+  <ShootingWall_RollingCannonball.label>滚动炮弹</ShootingWall_RollingCannonball.label>
+
+</LanguageData>

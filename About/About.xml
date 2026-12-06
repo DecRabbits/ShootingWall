@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Shooting Wall 射击墙</name>
+  <author>DecRabbits</author>
+  <packageId>decrabbits.shootingwall</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modVersion>0.0.1</modVersion>
+  <description>射击墙：使用原版墙贴图派生（墙面开射击缝）与原版材料建造的射击墙。
+
+- 可透过射击孔双向观察与射击（fillPercent 0.7，原版引擎语义）
+- 完整参与室内封闭判定、屋顶支撑与房间统计（Impassable 实体，与普通墙同待遇）
+- 保温略低于普通墙：每 RareTick(250t) 走原版 vent 同款热均衡路径，速率可在 Def 中按 heatRate 调整
+- 毒气可穿过射击孔扩散（原版 GasGrid 规则：只挡 Full 实体）
+
+枪塔：木石哨塔自动防御炮塔，开火时从塔顶射出灰色雾状瞬时光束（1.7 原生 Verb_ShootBeam），配加农炮"咚"射击音。
+
+性能：无 Harmony 补丁，无 LOS 路径介入；仅本类建筑 RareTick，单次成本为 4 次邻房间查询。</description>
+  <loadAfter>
+    <li>ludeon.rimworld</li>
+  </loadAfter>
+</ModMetaData>

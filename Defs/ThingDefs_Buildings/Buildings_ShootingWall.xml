@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 射击墙：继承原版 Wall 父类，材料/成本/屋顶全部原版。
+       贴图为原版三套墙图集派生版（墙面居中开射击缝）。
+       语义覆盖四处：fillPercent(可射击) / 气密(真空图不密封) / 不支持墙面挂件 / 自有图集。
+       thingClass 伪装成永久关闭的 Building_Door（Building_ShootingWall 焊死一切开门途径）：
+       门格区域类型恒为 Door、永不与相邻区域合并 → 封闭后正确划分房间；
+       而弹道拦截只认 Fillage==Full，fillPercent=0.7 的射击缝照常可射击。
+       tickerType 需 Normal（Building_Door.Tick 逐 tick 计时）。 -->
+  <ThingDef ParentName="Wall">
+    <defName>ShootingWall</defName>
+    <label>射击墙</label>
+    <description>开有射击孔的墙。殖民者可以直接透过射击孔观察与射击（注意：敌人同样可以）。
+
+仍能支撑屋顶、划分室内房间；但保温略差于普通墙，且无法阻挡毒气。不能在墙上挂壁灯等附属物。</description>
+    <thingClass>ShootingWall.Building_ShootingWall</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Linked/ShootingWall</texPath>
+      <graphicClass>Graphic_Appearances</graphicClass>
+      <linkType>CornerFiller</linkType>
+      <linkFlags>
+        <li>Wall</li>
+        <li>Rock</li>
+      </linkFlags>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+        <edgeTop>Damage/Edge</edgeTop>
+        <edgeBot>Damage/Edge</edgeBot>
+        <edgeLeft>Damage/Edge</edgeLeft>
+        <edgeRight>Damage/Edge</edgeRight>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Things/Building/Linked/ShootingWall/ShootingWall_MenuIcon</uiIconPath>
+    <tickerType>Normal</tickerType>
+    <fillPercent>0.7</fillPercent>
+    <disableImpassableShotOverConfigError>true</disableImpassableShotOverConfigError>
+    <building>
+      <supportsWallAttachments>false</supportsWallAttachments>
+      <isStuffableAirtight>false</isStuffableAirtight>
+    </building>
+    <comps>
+      <li Class="ShootingWall.CompProperties_ShootingWallHeat">
+        <!-- 每次 RareTick(250t) 向邻室均值靠拢的比例（按房间格数摊薄）。
+             0.05 ≈ 微量渗透；需要更强/更弱改这里，或删除 comps 节点恢复原版墙保温。 -->
+        <heatRate>0.05</heatRate>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

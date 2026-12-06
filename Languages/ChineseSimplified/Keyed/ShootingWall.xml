@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ===== 通用前缀/消息 ===== -->
+  <SW_NotResearched>[ShootingWall] 该科技尚未研究完成。</SW_NotResearched>
+  <SW_UpgradeOrdered>[ShootingWall] {0} {1}已下单{2}。</SW_UpgradeOrdered>
+  <SW_MatsShortTip>（目前库存不足，搬运工将随补给送达）</SW_MatsShortTip>
+  <SW_UpgradeDone>[ShootingWall] {0} {1}</SW_UpgradeDone>
+  <SW_LeftTower>[ShootingWall] {0} 已离开哨戒塔。</SW_LeftTower>
+  <SW_OnlyColonists>[ShootingWall] 只能指派本方殖民者进入炮塔。</SW_OnlyColonists>
+  <SW_PawnDowned>[ShootingWall] 该殖民者已无法行动。</SW_PawnDowned>
+
+  <!-- ===== 载人进出 ===== -->
+  <SW_EnterTower>进入{0}</SW_EnterTower>
+  <SW_EnterTowerDesc>指派一名殖民者进入塔内操作：塔在光束自动火力之外，将代理其手中枪支开火（射程/伤害/冷却继承该武器）。塔内人员受塔身保护。</SW_EnterTowerDesc>
+  <SW_EnterOccupied>{0}（已有人操作）</SW_EnterOccupied>
+  <SW_EnterUnreachable>{0}（无法到达）</SW_EnterUnreachable>
+  <SW_LeaveTower>离开炮塔</SW_LeaveTower>
+  <SW_LeaveTowerDesc>让塔内操作者离开（弹出至塔旁空地）。</SW_LeaveTowerDesc>
+  <SW_Operator>操作者: {0}</SW_Operator>
+
+  <!-- ===== 外观切换 ===== -->
+  <SW_ChangeSkin>更换外观</SW_ChangeSkin>
+  <SW_ChangeSkinDesc>切换本塔的外观贴图（只影响这一座塔）。</SW_ChangeSkinDesc>
+  <SW_Skin_Current>{0}（当前）</SW_Skin_Current>
+  <SW_Skin_Front>正面</SW_Skin_Front>
+  <SW_Skin_Side>侧面</SW_Skin_Side>
+  <SW_Skin_Top>俯视</SW_Skin_Top>
+  <SW_Skin_Angled>斜角</SW_Skin_Angled>
+  <SW_Skin_FrontView>平视</SW_Skin_FrontView>
+  <SW_Skin_Scout>瞭望</SW_Skin_Scout>
+  <SW_Skin_SideM>侧面·镜像</SW_Skin_SideM>
+  <SW_Skin_TopM>俯视·镜像</SW_Skin_TopM>
+  <SW_Skin_AngledM>斜角·镜像</SW_Skin_AngledM>
+  <SW_Skin_ScoutM>瞭望·镜像</SW_Skin_ScoutM>
+  <SW_Skin_Mirror>镜像</SW_Skin_Mirror>
+
+  <!-- ===== 逐塔科技 ===== -->
+  <SW_DoneSuffix>{0}（已完成）</SW_DoneSuffix>
+  <SW_EffectLine>{0}
+
+效果：{1}</SW_EffectLine>
+  <SW_ConstructingPct>施工中 {0}%</SW_ConstructingPct>
+  <SW_AwaitingPct>待料 {0}%（等待搬运工送料）</SW_AwaitingPct>
+  <SW_FlowLine>{0}
+
+流程与建造蓝图相同：下单 → 搬运工送齐材料 → 建造工施工。中断均可续，也可右键本塔优先。</SW_FlowLine>
+  <SW_UpgradeBusy>{0}（已有工程在进行）</SW_UpgradeBusy>
+  <SW_StartUpgrade>开始{0}</SW_StartUpgrade>
+  <SW_BusyLine>{0}
+
+本塔已有工程在施工中，完成后再下单这一项。</SW_BusyLine>
+  <SW_StatusConstructing>{0} 施工 {1} {2}%</SW_StatusConstructing>
+  <SW_StatusAwaiting>{0} 待料 {1} {2}%</SW_StatusAwaiting>
+  <SW_StillNeed>还缺 {0} {1}</SW_StillNeed>
+  <SW_DrawConstructing>{0} 施工 {1}%</SW_DrawConstructing>
+  <SW_DrawAwaiting>{0} 待料 {1}%</SW_DrawAwaiting>
+  <SW_StatusFortifyDone>加固: 完成（{0}）</SW_StatusFortifyDone>
+  <SW_StatusLensDone>瞭望镜: 已装设（{0}）</SW_StatusLensDone>
+  <SW_StatusDrillDone>炮组操练: 结业（{0}）</SW_StatusDrillDone>
+  <SW_StatusLink>双塔联动: 射程 +5%</SW_StatusLink>
+
+  <SW_Upgrade_Fortify_Label>加固工事</SW_Upgrade_Fortify_Label>
+  <SW_Upgrade_Fortify_Desc>石匠上塔施工：条石衬墙、铁箍束身，塔身更加坚固（只影响本塔）。
+
+材料：钢 150 + 木材 250。</SW_Upgrade_Fortify_Desc>
+  <SW_Upgrade_Fortify_Effect>塔身最大耐久 ×1.3（本塔）</SW_Upgrade_Fortify_Effect>
+  <SW_Upgrade_Fortify_Done>加固完成，塔身坚固如碉。</SW_Upgrade_Fortify_Done>
+
+  <SW_Upgrade_Lens_Label>瞭望镜</SW_Upgrade_Lens_Label>
+  <SW_Upgrade_Lens_Desc>登塔安装双筒观测镜与射击诸元换算板，本塔看得更远（只影响本塔）。
+
+材料：银 200 + 钢 50。</SW_Upgrade_Lens_Desc>
+  <SW_Upgrade_Lens_Effect>本塔索敌射程 +6 格</SW_Upgrade_Lens_Effect>
+  <SW_Upgrade_Lens_Done>瞭望镜装设完毕，塔顶视野豁然开朗。</SW_Upgrade_Lens_Done>
+
+  <SW_Upgrade_Drill_Label>炮组操练</SW_Upgrade_Drill_Label>
+  <SW_Upgrade_Drill_Desc>驻塔炮组按操典演练复装流程，本塔开火更利落（只影响本塔）。
+
+材料：银 300。</SW_Upgrade_Drill_Desc>
+  <SW_Upgrade_Drill_Effect>本塔开火冷却 ×0.85</SW_Upgrade_Drill_Effect>
+  <SW_Upgrade_Drill_Done>炮组操练结业，复装行云流水。</SW_Upgrade_Drill_Done>
+
+  <!-- ===== 建造与 DEV ===== -->
+  <SW_PlaceOpenAir>必须建在露天（塔下不能有屋顶）</SW_PlaceOpenAir>
+  <SW_DEVForceFire>DEV: 强制射击</SW_DEVForceFire>
+  <SW_DEVForceFireDesc>无条件向选定位置开火（跳过距离校验，钳制到射程内），用于验收光束、音效与特效。</SW_DEVForceFireDesc>
+
+  <SW_SettingsTab>射击墙设置</SW_SettingsTab>
+  <SW_DevForceFireSetting>显示“DEV: 强制射击”按钮（需开发者模式）</SW_DevForceFireSetting>
+  <SW_DevForceFireSettingTip>默认关闭。开启后，在开发者模式下选中塔会出现强制射击按钮，用于验收光束、音效与特效；普通游玩无需开启。</SW_DevForceFireSettingTip>
+
+  <SW_TowerTooClose>距其它防御塔太近：两种塔之间至少间隔 7 格</SW_TowerTooClose>
+
+</LanguageData>

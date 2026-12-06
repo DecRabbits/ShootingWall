@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 枪塔开火“咚”（帝国时代3 加农炮声） -->
+  <SoundDef>
+    <defName>Shot_SentryTower</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Weapon/SentryTowerCannon</clipPath>
+          </li>
+        </grains>
+        <volumeRange>50~56</volumeRange>
+        <pitchRange>0.97~1.03</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+</Defs>

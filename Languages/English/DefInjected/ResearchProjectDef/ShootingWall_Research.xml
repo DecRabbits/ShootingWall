@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ===== 研究页签 ===== -->
+  <ShootingWall.label>Shooting Wall</ShootingWall.label>
+  <ShootingWall.generalTitle>Shooting wall research</ShootingWall.generalTitle>
+  <ShootingWall.generalDescription>Armaments, optics and stonework of the border-wall twin towers.</ShootingWall.generalDescription>
+
+  <!-- ===== 研究项目 ===== -->
+  <ShootingWall_SentryTower.label>Sentry Tower</ShootingWall_SentryTower.label>
+  <ShootingWall_SentryTower.description>'A tower for defending the frontier.' Watchtowers have high hit points, wide vision and strong attacks — useful for defending a colony, a trading post or lands near native tribes. Built entirely of pine logs, this lookout tower hides a single-shot chambered beam gun; a watchman may also man the tower to fire their own firearm in its stead.</ShootingWall_SentryTower.description>
+
+  <ShootingWall_BombardTower.label>Bombard Tower</ShootingWall_BombardTower.label>
+  <ShootingWall_BombardTower.description>The old world ordnance registers record: once an outpost is upgraded to a fortified outpost, its defense shifts from musketry to mightier bombardment. A short heavy gun on a granite base — the ball rolls onward after landing, made to smash abatis, earthworks and city walls.</ShootingWall_BombardTower.description>
+
+  <ShootingWall_BeamOptics.label>Beam Optics</ShootingWall_BeamOptics.label>
+  <ShootingWall_BeamOptics.description>Gunsmiths grind focusing lens sets from emery and rosin, converging the tower gun's scattered beam into a single line. Lenses are ground in batches in the workshop, so every sentry tower can be refitted with new ones.</ShootingWall_BeamOptics.description>
+
+  <ShootingWall_SiegeShell.label>Siege Shell</ShootingWall_SiegeShell.label>
+  <ShootingWall_SiegeShell.description>A weighted shot with an iron core wrapped in lead, born to break walls. Cast to the same patterns in the arsenal and stored in common, shared by every tower's magazine.</ShootingWall_SiegeShell.description>
+
+  <ShootingWall_Lookout.label>Lookout Optics</ShootingWall_Lookout.label>
+  <ShootingWall_Lookout.description>The armory's shooter's quadrant: gunners measure range and elevation with the instrument instead of the naked eye. The quadrant and lenses are costly and delicate, and must be installed tower by tower at height — the blueprint is public, but a worker must climb up and turn the screws by hand.</ShootingWall_Lookout.description>
+
+  <ShootingWall_RapidReload.label>Rapid Reload Drill</ShootingWall_RapidReload.label>
+  <ShootingWall_RapidReload.description>The reload drill manual of tower gun crews: commands, guide rails and shell hoists, in one mimeographed booklet. Printing the manual costs next to nothing; the hard part is drilling every tower's gun crew — it must be done tower by tower.</ShootingWall_RapidReload.description>
+
+  <ShootingWall_Fortify.label>Fortification</ShootingWall_Fortify.label>
+  <ShootingWall_Fortify.description>Stonemasons on the tower: ashlar lining walls and iron hoops binding the body. The drawings and stone lists are public, yet the work is chiseled out tower by tower — research only solves the drawings.</ShootingWall_Fortify.description>
+
+  <ShootingWall_HeatedShot.label>Heated Shot</ShootingWall_HeatedShot.label>
+  <ShootingWall_HeatedShot.description>Heated shot of the old world armory: red-hot shot is deadly against sturdy warships and fortresses. The ball is heated red before loading; the heating process relies on shell hoists and oiled leather gloves, and green crews can easily burn themselves.</ShootingWall_HeatedShot.description>
+
+</LanguageData>

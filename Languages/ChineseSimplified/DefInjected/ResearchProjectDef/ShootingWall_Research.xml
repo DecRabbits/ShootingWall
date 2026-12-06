@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- 研究页签中文显式化（与基础 Def 一致，防止基础文本改英文后中文丢失） -->
+  <ShootingWall.label>射击墙</ShootingWall.label>
+  <ShootingWall.generalTitle>射击墙研究</ShootingWall.generalTitle>
+  <ShootingWall.generalDescription>边墙双塔的武备、镜片与石作工程。</ShootingWall.generalDescription>
+
+  <ShootingWall_SentryTower.label>哨戒塔</ShootingWall_SentryTower.label>
+  <ShootingWall_SentryTower.description>「可用来防御前线的塔。」哨站生命值很高、视野很广、攻击力很强，对防卫殖民地、交易站和原住民部落附近都很有用。整根松木垒起的瞭望高塔内藏一门单发膛式光束炮，守望者亦可载人入塔以自家火铳代射。</ShootingWall_SentryTower.description>
+
+  <ShootingWall_BombardTower.label>火炮塔</ShootingWall_BombardTower.label>
+  <ShootingWall_BombardTower.description>旧世界军械册记载：哨站升级到强化哨站后，防卫方式会从火铳射击变成更强大的炮击。花岗岩基座上架一门短重炮，弹丸出膛后落地滚动，专司砸开拒马、工事与城墙。</ShootingWall_BombardTower.description>
+
+  <ShootingWall_BeamOptics.label>光学聚焦</ShootingWall_BeamOptics.label>
+  <ShootingWall_BeamOptics.description>军械匠以金刚砂与松脂磨出聚光透镜组，把塔炮散乱的光束收敛成一线。透镜在工坊里成批打磨，各哨戒塔都能换装新镜。</ShootingWall_BeamOptics.description>
+
+  <ShootingWall_SiegeShell.label>破城弹</ShootingWall_SiegeShell.label>
+  <ShootingWall_SiegeShell.description>铁芯包铅的加重弹体，专为砸墙而生。弹体在兵工厂按同一套范具铸造，各塔弹药库通存通用。</ShootingWall_SiegeShell.description>
+
+  <ShootingWall_Lookout.label>瞭望镜</ShootingWall_Lookout.label>
+  <ShootingWall_Lookout.description>军械库的射手四分仪：炮手以四分仪测算距离与高低角，射击不再凭肉眼估计。四分仪与镜片昂贵而娇贵，须登高逐塔安装——图纸是公共的，装到塔上还得工人亲手拧螺丝。</ShootingWall_Lookout.description>
+
+  <ShootingWall_RapidReload.label>复装操典</ShootingWall_RapidReload.label>
+  <ShootingWall_RapidReload.description>驻塔炮手的复装操典：口令、滑轨、吊弹架，一册油印小书。操典印制几乎不要钱，难的是把每座塔的炮组都操练熟——须逐塔进行。</ShootingWall_RapidReload.description>
+
+  <ShootingWall_Fortify.label>加固工事</ShootingWall_Fortify.label>
+  <ShootingWall_Fortify.description>石匠上塔：条石衬墙、铁箍束身。图纸与石料清单是公共的，工程却是一座塔一座塔敲出来的——研究只解决图纸问题。</ShootingWall_Fortify.description>
+
+  <ShootingWall_HeatedShot.label>灼热弹</ShootingWall_HeatedShot.label>
+  <ShootingWall_HeatedShot.description>旧世界军械库的加热弹：灼热的弹丸对坚固的军舰与要塞格外致命。发射前将弹体烧红再入膛，灼烧工序依赖吊弹架与浸油皮手套，操典不熟的炮组容易烧伤自己。</ShootingWall_HeatedShot.description>
+
+</LanguageData>

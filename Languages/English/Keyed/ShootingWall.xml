@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ===== Common messages ===== -->
+  <SW_NotResearched>[ShootingWall] That research has not been completed yet.</SW_NotResearched>
+  <SW_UpgradeOrdered>[ShootingWall] {0} {1} ordered{2}.</SW_UpgradeOrdered>
+  <SW_MatsShortTip> (materials not yet in stock — haulers will deliver them)</SW_MatsShortTip>
+  <SW_UpgradeDone>[ShootingWall] {0}: {1}</SW_UpgradeDone>
+  <SW_LeftTower>[ShootingWall] {0} has left the sentry tower.</SW_LeftTower>
+  <SW_OnlyColonists>[ShootingWall] Only colonists of your own faction can man the tower.</SW_OnlyColonists>
+  <SW_PawnDowned>[ShootingWall] That colonist is incapacitated.</SW_PawnDowned>
+
+  <!-- ===== Manning ===== -->
+  <SW_EnterTower>Enter {0}</SW_EnterTower>
+  <SW_EnterTowerDesc>Assign a colonist to man the tower: outside the automatic beam fire, the tower fires the gun they carry on their behalf (range, damage and cooldown inherited from that weapon). The operator is protected by the tower body.</SW_EnterTowerDesc>
+  <SW_EnterOccupied>{0} (already manned)</SW_EnterOccupied>
+  <SW_EnterUnreachable>{0} (unreachable)</SW_EnterUnreachable>
+  <SW_LeaveTower>Leave tower</SW_LeaveTower>
+  <SW_LeaveTowerDesc>Eject the operator (dropped onto open ground beside the tower).</SW_LeaveTowerDesc>
+  <SW_Operator>Operator: {0}</SW_Operator>
+
+  <!-- ===== Skins ===== -->
+  <SW_ChangeSkin>Change appearance</SW_ChangeSkin>
+  <SW_ChangeSkinDesc>Switch this tower's skin (affects only this tower).</SW_ChangeSkinDesc>
+  <SW_Skin_Current>{0} (current)</SW_Skin_Current>
+  <SW_Skin_Front>Front</SW_Skin_Front>
+  <SW_Skin_Side>Side</SW_Skin_Side>
+  <SW_Skin_Top>Top-down</SW_Skin_Top>
+  <SW_Skin_Angled>Angled</SW_Skin_Angled>
+  <SW_Skin_FrontView>Front view</SW_Skin_FrontView>
+  <SW_Skin_Scout>Lookout</SW_Skin_Scout>
+  <SW_Skin_SideM>Side (mirrored)</SW_Skin_SideM>
+  <SW_Skin_TopM>Top-down (mirrored)</SW_Skin_TopM>
+  <SW_Skin_AngledM>Angled (mirrored)</SW_Skin_AngledM>
+  <SW_Skin_ScoutM>Lookout (mirrored)</SW_Skin_ScoutM>
+  <SW_Skin_Mirror>Mirrored</SW_Skin_Mirror>
+
+  <!-- ===== Per-tower upgrades ===== -->
+  <SW_DoneSuffix>{0} (completed)</SW_DoneSuffix>
+  <SW_EffectLine>{0}
+
+Effect: {1}</SW_EffectLine>
+  <SW_ConstructingPct>constructing {0}%</SW_ConstructingPct>
+  <SW_AwaitingPct>awaiting materials {0}% (waiting for haulers)</SW_AwaitingPct>
+  <SW_FlowLine>{0}
+
+Works like a construction blueprint: order it, haulers deliver the materials, builders do the work. Progress can be interrupted and resumed, and you can right-click this tower to prioritize it.</SW_FlowLine>
+  <SW_UpgradeBusy>{0} (another project in progress)</SW_UpgradeBusy>
+  <SW_StartUpgrade>Start {0}</SW_StartUpgrade>
+  <SW_BusyLine>{0}
+
+This tower already has a project under construction; order this one after it completes.</SW_BusyLine>
+  <SW_StatusConstructing>{0} constructing {1} {2}%</SW_StatusConstructing>
+  <SW_StatusAwaiting>{0} awaiting materials {1} {2}%</SW_StatusAwaiting>
+  <SW_StillNeed>Still missing {0} x{1}</SW_StillNeed>
+  <SW_DrawConstructing>{0}: constructing {1}%</SW_DrawConstructing>
+  <SW_DrawAwaiting>{0}: awaiting materials {1}%</SW_DrawAwaiting>
+  <SW_StatusFortifyDone>Fortification: completed ({0})</SW_StatusFortifyDone>
+  <SW_StatusLensDone>Lookout optics: installed ({0})</SW_StatusLensDone>
+  <SW_StatusDrillDone>Gun crew drill: completed ({0})</SW_StatusDrillDone>
+  <SW_StatusLink>Twin-tower link: range +5%</SW_StatusLink>
+
+  <SW_Upgrade_Fortify_Label>Fortification</SW_Upgrade_Fortify_Label>
+  <SW_Upgrade_Fortify_Desc>Stonemasons work atop the tower: ashlar lining walls and iron hoops binding the body make it sturdier (this tower only).
+
+Materials: steel 150 + wood 250.</SW_Upgrade_Fortify_Desc>
+  <SW_Upgrade_Fortify_Effect>Tower max hit points x1.3 (this tower)</SW_Upgrade_Fortify_Effect>
+  <SW_Upgrade_Fortify_Done>Fortification complete — the tower now stands like a blockhouse.</SW_Upgrade_Fortify_Done>
+
+  <SW_Upgrade_Lens_Label>Lookout Optics</SW_Upgrade_Lens_Label>
+  <SW_Upgrade_Lens_Desc>Install binocular observation sights and a fire-control conversion board atop the tower so it sees farther (this tower only).
+
+Materials: silver 200 + steel 50.</SW_Upgrade_Lens_Desc>
+  <SW_Upgrade_Lens_Effect>This tower's target acquisition range +6 cells</SW_Upgrade_Lens_Effect>
+  <SW_Upgrade_Lens_Done>Lookout optics installed — the view from the top opens wide.</SW_Upgrade_Lens_Done>
+
+  <SW_Upgrade_Drill_Label>Gun Crew Drill</SW_Upgrade_Drill_Label>
+  <SW_Upgrade_Drill_Desc>The tower's gun crew drills the reload procedure by the manual, so this tower fires more briskly (this tower only).
+
+Materials: silver 300.</SW_Upgrade_Drill_Desc>
+  <SW_Upgrade_Drill_Effect>This tower's fire cooldown x0.85</SW_Upgrade_Drill_Effect>
+  <SW_Upgrade_Drill_Done>Gun crew drill completed — reloads flow like water.</SW_Upgrade_Drill_Done>
+
+  <!-- ===== Placement & DEV ===== -->
+  <SW_PlaceOpenAir>Must be built in the open (no roof above the tower)</SW_PlaceOpenAir>
+  <SW_DEVForceFire>DEV: Force fire</SW_DEVForceFire>
+  <SW_DEVForceFireDesc>Fire unconditionally at the chosen spot (skips range checks, clamped to max range), for verifying beam, sound and effects.</SW_DEVForceFireDesc>
+
+  <SW_SettingsTab>Shooting Wall settings</SW_SettingsTab>
+  <SW_DevForceFireSetting>Show “DEV: Force fire” button (requires dev mode)</SW_DevForceFireSetting>
+  <SW_DevForceFireSettingTip>Off by default. When enabled together with development mode, a force-fire button appears on selected towers for verifying beam, sound and effects.</SW_DevForceFireSettingTip>
+
+  <SW_TowerTooClose>Too close to another defense tower: keep at least 7 cells between towers</SW_TowerTooClose>
+
+</LanguageData>

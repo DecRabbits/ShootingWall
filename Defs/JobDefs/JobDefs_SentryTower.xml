@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 走到哨戒塔旁并进入塔内操作 -->
+  <JobDef>
+    <defName>ShootingWall_EnterSentryTower</defName>
+    <driverClass>ShootingWall.JobDriver_EnterSentryTower</driverClass>
+    <reportString>走向哨戒塔。</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
+  <!-- 逐塔科技施工（加固/瞭望镜/炮组操练）：原版蓝图式——搬运工送料，建造工上塔施工，进度存塔实例，中断可续
+       1.7 JobDef 已无 workType/verb/gerund 字段：工种与文案全部由 WorkGiverDef 声明 -->
+  <JobDef>
+    <defName>ShootingWall_TowerUpgrade</defName>
+    <driverClass>ShootingWall.JobDriver_TowerUpgrade</driverClass>
+    <reportString>正在施工 TargetA。</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>ShootingWall_TowerUpgrade</defName>
+    <label>塔体施工</label>
+    <giverClass>ShootingWall.WorkGiver_TowerUpgrade</giverClass>
+    <workType>Construction</workType>
+    <verb>施工</verb>
+    <gerund>施工中</gerund>
+    <priorityInType>110</priorityInType>
+    <scanThings>true</scanThings>
+    <scanCells>false</scanCells>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>

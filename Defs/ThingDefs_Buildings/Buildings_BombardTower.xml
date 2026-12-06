@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 炮塔开火音：帝国时代3 同款。
+       实测定性：AoE3 播放时不是加重低频，而是给素材加了 4kHz 以上的高频"空气感"
+       （4-8k 约 +2.5dB、8-16k 约 +7dB），低频反而比素材略少。
+       已把该 EQ 离线烘焙进 wav（原素材备份在 .workbuddy/tmp/backup/），
+       RimWorld 只有干声+按距离衰减，素材必须自带游戏的混音处理。 -->
+  <SoundDef>
+    <defName>Shot_BombardTower</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Weapon/BombardTowerFire1</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Weapon/BombardTowerFire2</clipPath>
+          </li>
+        </grains>
+        <volumeRange>64~70</volumeRange>
+        <pitchRange>0.97~1.03</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 实心炮弹：慢速铁球，Crush 钝击 70 / 穿甲 0.35。弹体恒定小号（0.5 格）。
+       落点在建筑上时对建筑无视（不伤害、不被阻挡），照常落地转惯性滚动：
+       沿原方向滚最多 10 格，撞小人/砸烂建筑减速，撞不烂建筑停住。
+       UpdateRateTicks 重写为 1：慢速弹不参与原版"视野外 15 tick 一跳"省 tick 优化。 -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>Bullet_BombardCannonball</defName>
+    <label>实心炮弹</label>
+    <graphicData>
+      <texPath>Things/Projectile/BombardCannonball</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <thingClass>ShootingWall.Projectile_BombardCannonball</thingClass>
+    <projectile>
+      <damageDef>Crush</damageDef>
+      <damageAmountBase>70</damageAmountBase>
+      <armorPenetrationBase>0.35</armorPenetrationBase>
+      <speed>42</speed>
+    </projectile>
+  </ThingDef>
+
+  <!-- 滚动中的炮弹实体（瞬态，滚动段约 1~2 秒自毁）。
+       drawerType=RealTimeOnly：滚动每格不重建区块网格（MapMeshOnly 会导致周期性卡顿）。 -->
+  <ThingDef>
+    <defName>ShootingWall_RollingCannonball</defName>
+    <label>滚动炮弹</label>
+    <thingClass>ShootingWall.Thing_RollingCannonball</thingClass>
+    <category>Item</category>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Item</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <selectable>false</selectable>
+    <neverMultiSelect>true</neverMultiSelect>
+    <graphicData>
+      <texPath>Things/Projectile/BombardCannonball</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>(0.5,0.5)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- 火炮塔：帝国时代 2 炮塔（Bombard Tower）转译。
+       石木重塔，双炮管，慢速实心炮弹，6 秒周期一击重锤。
+       数值：单发 70（一炮重创/放倒无甲小人，两炮必杀），周期 6.0s（0.6 瞄准+5.4 冷却），DPS≈12。
+       AoE 同款盲区 minRange 7（4x4 占位半径 2 + 占位外 5 格）。
+       炮弹不能穿墙（原版视线规则），不打室内；不能载人。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Turret_BombardTower</defName>
+    <label>火炮塔</label>
+    <description>石砌重塔，顶部架设两门加农炮。每 6 秒发射一发慢速实心炮弹：飞行可以被走位躲开，但一旦命中即重创——滚动弹还会沿惯性碾过后方目标。每开一炮消耗 5 发钢铁弹药（弹夹上限 120，搬运工会在弹量过半时自动补给）。
+对建筑同样凶猛。无需电力，损坏后可修复。注意：智能火控无法分辨敌我，小心误伤。</description>
+    <thingClass>ShootingWall.Building_BombardTower</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Things/Building/Security/BombardTower</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(7.36,7.36)</drawSize>
+      <drawOffset>(0, 0, 1.68)</drawOffset>
+      <!-- 树同款影子（与枪塔一致，渲染路径在 Building_TurretGun_Sentry.Print） -->
+      <shadowData>
+        <volume>(1.8, 1.0, 1.2)</volume>
+        <offset>(0, 0, -0.6)</offset>
+      </shadowData>
+      <damageData>
+        <rect>(0.3,0.3,0.4,0.5)</rect>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Things/Building/Security/BombardTower</uiIconPath>
+    <uiIconScale>0.85</uiIconScale>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <stealable>false</stealable>
+    <rotatable>false</rotatable>
+    <size>(4,4)</size>
+    <thingCategories>
+      <li>BuildingsSecurity</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>1000</MaxHitPoints>
+      <Flammability>0.35</Flammability>
+      <WorkToBuild>11000</WorkToBuild>
+      <Mass>45</Mass>
+      <Beauty>-6</Beauty>
+      <ShootingAccuracyTurret>0.95</ShootingAccuracyTurret>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="ShootingWall.CompProperties_Fortify"/>
+      <!-- 弹夹：原版炮塔同款机制（CompRefuelable）——fuel 即弹药，每发扣 5 由
+           verb 的 consumeFuelPerShot 驱动；低于一半搬运工自动送钢 -->
+      <li Class="CompProperties_Refuelable">
+        <fuelFilter><thingDefs><li>Steel</li></thingDefs></fuelFilter>
+        <fuelCapacity>120</fuelCapacity>
+        <initialFuelPercent>1</initialFuelPercent>
+        <autoRefuelPercent>0.5</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <minimumFueledThreshold>1</minimumFueledThreshold>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+      </li>
+    </comps>
+    <passability>PassThroughOnly</passability>
+    <pathCost>60</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <castEdgeShadows>false</castEdgeShadows>
+    <staticSunShadowHeight>0</staticSunShadowHeight>
+    <costList>
+      <WoodLog>300</WoodLog>
+      <Steel>350</Steel>
+      <ComponentIndustrial>15</ComponentIndustrial>
+    </costList>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>Security</designationCategory>
+    <researchPrerequisites>
+      <li>ShootingWall_BombardTower</li>
+    </researchPrerequisites>
+    <building>
+      <combatPower>70</combatPower>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>Gun_BombardTower</turretGunDef>
+      <turretBurstCooldownTime>5.4</turretBurstCooldownTime>
+    </building>
+    <placeWorkers>
+      <li>ShootingWall.PlaceWorker_SentryTowerRadius</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- 火炮塔的炮（不可手持，仅装塔） -->
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>Gun_BombardTower</defName>
+    <label>火炮塔炮座</label>
+    <description>装在火炮塔顶部的双联加农炮座，发射慢速实心炮弹。</description>
+    <graphicData>
+      <texPath>Things/Building/Security/BombardTower</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.92</AccuracyTouch>
+      <AccuracyShort>0.85</AccuracyShort>
+      <AccuracyMedium>0.72</AccuracyMedium>
+      <AccuracyLong>0.55</AccuracyLong>
+      <RangedWeapon_Cooldown>5.4</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>8</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>ShootingWall.Verb_ShootCannonball</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <warmupTime>0.6</warmupTime>
+        <range>26.9</range>
+        <!-- 帝国时代同款盲区：4x4 占位半径 2 + 占位外 5 格 = minRange 7（从塔中心量起） -->
+        <minRange>7</minRange>
+        <burstShotCount>1</burstShotCount>
+        <showBurstShotStats>false</showBurstShotStats>
+        <!-- 每发消耗 5 钢弹药（弹夹在塔身 CompRefuelable 上，上限 120） -->
+        <consumeFuelPerShot>5</consumeFuelPerShot>
+        <defaultProjectile>Bullet_BombardCannonball</defaultProjectile>
+        <soundCast>Shot_BombardTower</soundCast>
+        <!-- 炮弹是实体弹，被墙挡（requireLineOfSight 默认 true）；"不打室内"由 verb 代码实现 -->
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <!-- 研究项目：帝国时代里炮塔需要帝王时代+大学化学科技 → 环世界对应中后期枪械+机械加工 -->
+  <!-- 火炮塔研究 Def 已移至 Defs/Research/ShootingWall_Research.xml（射击墙专属页签） -->
+
+</Defs>

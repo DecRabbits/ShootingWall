@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 枪塔：木石哨塔，光束类自动炮塔（1.7 原生 Verb_ShootBeam）。
+       塔身固定不旋转；顶部小炮管旋转指向目标；开火为瞬时灰雾光束。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Turret_SentryTower</defName>
+    <label>枪塔</label>
+    <description>架设了自动哨戒火炮的高耸木塔。开火时从塔顶射出一条贯穿性的灰色雾状光束，直击目标。
+每开一炮消耗一发钢铁弹药（弹夹上限 100，搬运工会在弹量过半时自动补给）。
+无需电力，损坏后可修复。注意：智能火控无法分辨敌我，小心误伤。</description>
+    <thingClass>ShootingWall.Building_TurretGun_Sentry</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Things/Building/Security/SentryTower_Front</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(7.36,7.36)</drawSize>
+      <drawOffset>(0, 0, 1.68)</drawOffset>
+      <!-- 树同款影子：小底块不铺满足印，volume.y 裙边由 SunShadow 着色器按太阳剪切拉伸（随太阳移动）
+           渲染路径在 Building_TurretGun_Sentry.Print（仿 Plant.Print，Graphic_Single 不会自动画 shadowData） -->
+      <shadowData>
+        <volume>(1.6, 0.9, 1.1)</volume>
+        <offset>(0, 0, -0.6)</offset>
+      </shadowData>
+      <damageData>
+        <rect>(0.3,0.3,0.4,0.5)</rect>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Things/Building/Security/SentryTower_Front</uiIconPath>
+    <uiIconScale>0.85</uiIconScale>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <stealable>false</stealable>
+    <rotatable>false</rotatable>
+    <size>(4,4)</size>
+    <thingCategories>
+      <li>BuildingsSecurity</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>850</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <WorkToBuild>7000</WorkToBuild>
+      <Mass>30</Mass>
+      <Beauty>-8</Beauty>
+      <ShootingAccuracyTurret>0.96</ShootingAccuracyTurret>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="ShootingWall.CompProperties_Fortify"/>
+      <!-- 弹夹：原版炮塔同款机制（CompRefuelable）——fuel 即弹药，每发扣减由
+           verb 的 consumeFuelPerShot 驱动（Verb.Available 弹量不足禁止开火）；
+           autoRefuelPercent 低于一半时搬运工自动送钢（原版 Refuel 工作链路） -->
+      <li Class="CompProperties_Refuelable">
+        <fuelFilter><thingDefs><li>Steel</li></thingDefs></fuelFilter>
+        <fuelCapacity>100</fuelCapacity>
+        <initialFuelPercent>1</initialFuelPercent>
+        <autoRefuelPercent>0.5</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <minimumFueledThreshold>1</minimumFueledThreshold>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+      </li>
+    </comps>
+    <passability>PassThroughOnly</passability>
+    <pathCost>60</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <castEdgeShadows>false</castEdgeShadows>
+    <staticSunShadowHeight>0</staticSunShadowHeight>
+    <costList>
+      <WoodLog>600</WoodLog>
+      <Steel>150</Steel>
+    </costList>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>Security</designationCategory>
+    <researchPrerequisites>
+      <li>ShootingWall_SentryTower</li>
+    </researchPrerequisites>
+    <building>
+      <combatPower>50</combatPower>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>Gun_SentryTower</turretGunDef>
+      <turretBurstCooldownTime>1.4</turretBurstCooldownTime>
+    </building>
+    <placeWorkers>
+      <li>ShootingWall.PlaceWorker_SentryTowerRadius</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- 枪塔的火炮（不可手持，仅装塔） -->
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>Gun_SentryTower</defName>
+    <label>枪塔火炮</label>
+    <description>装在哨塔顶部的自动哨戒炮，发射瞬时雾状光束。</description>
+    <graphicData>
+      <texPath>Things/Building/Security/SentryTower_Barrel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.80</AccuracyTouch>
+      <AccuracyShort>0.75</AccuracyShort>
+      <AccuracyMedium>0.60</AccuracyMedium>
+      <AccuracyLong>0.40</AccuracyLong>
+      <RangedWeapon_Cooldown>1.4</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>ShootingWall.Verb_ShootBeamDong</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <warmupTime>0.6</warmupTime>
+        <range>26.9</range>
+        <!-- minRange 已移除：消除选中时 2.9 射程环的 5x5 白色方框，塔也不再有小盲区 -->
+
+        <!-- 单发：伤害一次性结算在目标点，光束作为视觉残留淡出（verb 子类手动 Maintain） -->
+        <burstShotCount>1</burstShotCount>
+        <showBurstShotStats>false</showBurstShotStats>
+        <!-- 每发消耗 1 钢弹药（弹夹在塔身 CompRefuelable 上，上限 100）；
+             引擎 Verb.Available() 保证弹量不足时不开火 -->
+        <consumeFuelPerShot>1</consumeFuelPerShot>
+        <!-- 开火瞬间的“咚”（由 Verb 子类在 WarmupComplete 播放） -->
+        <!-- 光束参数 -->
+        <!-- 游戏性定位：炮塔的前身——无科技的早期开枪塔（帝国时代箭塔档位节奏：周期 ≈ 2.0s，单发低伤枪击）
+             伤害类型 Bullet（原版火枪/燧发枪系枪伤，穿锐甲），穿甲 0.15（原版左轮级）在 verb 代码中写死 -->
+        <beamDamageDef>Bullet</beamDamageDef>
+        <beamTotalDamage>10</beamTotalDamage>
+        <beamWidth>2.0</beamWidth>
+        <beamFullWidthRange>6.9</beamFullWidthRange>
+        <beamMaxDeviation>0.8</beamMaxDeviation>
+        <beamCurvature>0.25</beamCurvature>
+        <beamStartOffset>0.65</beamStartOffset>
+        <beamMoteDef>Mote_SentryBeam</beamMoteDef>
+        <beamEndEffecterDef>Effecter_SentryBeam_End</beamEndEffecterDef>
+        <!-- 塔高俯射：关闭原版视线校验（墙壁不再阻挡，可越墙射击）；
+             "不打室内"由 verb 代码实现——目标格头顶有屋顶（含厚岩顶）即拒绝攻击 -->
+        <requireLineOfSight>false</requireLineOfSight>
+      </li>
+    </verbs>
+  </ThingDef>
+
+</Defs>

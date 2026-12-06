@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ===== 射击墙（Buildings_ShootingWall.xml） ===== -->
+  <ShootingWall.label>Shooting Wall</ShootingWall.label>
+  <ShootingWall.description>A wall with firing slits. Colonists can observe and shoot directly through the loopholes (note: enemies can do the same).
+
+It still supports roofs and encloses indoor rooms, but insulates slightly worse than a regular wall and cannot stop toxic gas. Wall attachments such as wall lamps cannot be mounted on it.</ShootingWall.description>
+
+  <!-- ===== 枪塔（Buildings_SentryTower.xml） ===== -->
+  <Turret_SentryTower.label>Sentry Tower</Turret_SentryTower.label>
+  <Turret_SentryTower.description>A tall wooden tower mounting an automatic sentry gun. When firing, it projects a piercing, gray mist-like beam straight at the target from the top of the tower.
+
+Each shot consumes one unit of steel ammunition (magazine capacity 100; haulers will automatically resupply when it drops below half).
+
+Requires no power and can be repaired after damage. Caution: the smart fire control cannot tell friend from foe — beware of stray shots.</Turret_SentryTower.description>
+  <Gun_SentryTower.label>sentry tower gun</Gun_SentryTower.label>
+  <Gun_SentryTower.description>An automatic sentry gun mounted atop the watchtower, firing instantaneous mist-like beams.</Gun_SentryTower.description>
+
+  <!-- ===== 火炮塔（Buildings_BombardTower.xml） ===== -->
+  <Turret_BombardTower.label>Bombard Tower</Turret_BombardTower.label>
+  <Turret_BombardTower.description>A heavy stone tower mounting two cannons on top. Every 6 seconds it fires one slow solid cannonball: the shot can be dodged by moving, but a direct hit is devastating — the rolling ball will plow through targets behind it on inertia. Each shot consumes 5 units of steel ammunition (magazine capacity 120; haulers will automatically resupply when it drops below half).
+
+Equally brutal against buildings. Requires no power and can be repaired after damage. Caution: the smart fire control cannot tell friend from foe — beware of stray shots.</Turret_BombardTower.description>
+  <Gun_BombardTower.label>bombard tower mount</Gun_BombardTower.label>
+  <Gun_BombardTower.description>A twin cannon mount atop the bombard tower, firing slow solid cannonballs.</Gun_BombardTower.description>
+  <Bullet_BombardCannonball.label>solid cannonball</Bullet_BombardCannonball.label>
+  <ShootingWall_RollingCannonball.label>rolling cannonball</ShootingWall_RollingCannonball.label>
+
+</LanguageData>

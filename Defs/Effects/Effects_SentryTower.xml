@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 光束本体：灰色半透明雾线，MoteBeam 着色器 + 双层滚动噪声（噪点流动感） -->
+  <ThingDef ParentName="MoteBase">
+    <defName>Mote_SentryBeam</defName>
+    <thingClass>MoteDualAttached</thingClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <mote>
+      <!-- 标准生命周期：淡入 0.12s → 停留 0.35s → 淡出 1.3s → 自动销毁（无需维护，平滑渐隐） -->
+      <fadeInTime>0.12</fadeInTime>
+      <solidTime>0.35</solidTime>
+      <fadeOutTime>1.3</fadeOutTime>
+      <needsMaintenance>False</needsMaintenance>
+      <rotateTowardsTarget>True</rotateTowardsTarget>
+      <scaleToConnectTargets>True</scaleToConnectTargets>
+    </mote>
+    <drawOffscreen>true</drawOffscreen>
+    <graphicData>
+      <texPath>Things/Mote/SentryBeam</texPath>
+      <borderMipMaps>true</borderMipMaps>
+      <graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+      <!-- 标准 Mote 着色器：普通 alpha 混合，贴图即所见。
+           MoteBeam 着色器会把贴图渲成均匀实心块（其贴图格式不可考，原版主贴图甚至不在游戏文件里），弃用 -->
+      <shaderType>Mote</shaderType>
+      <!-- 连接目标：粗细由 x 控制，长度 = 距离 × y；雾线带蜿蜒/团块/尾端消散（烘在贴图里） -->
+      <drawSize>(0.3, 1)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- 光束命中点：一小团烟 -->
+  <EffecterDef>
+    <defName>Effecter_SentryBeam_End</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
+        <fleckDef>DustPuffThick</fleckDef>
+        <chancePerTick>0.5</chancePerTick>
+        <scale>0.5~0.85</scale>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+    </children>
+  </EffecterDef>
+
+</Defs>
